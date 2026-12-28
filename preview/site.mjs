@@ -44,8 +44,12 @@ const orbit=bundle.outputFiles[0].contents
 let template=await read('preview/view.html')
 if(!offline){
  const js=await resource('orbit.js',orbit)
- const path=await resource('scene.bin',model)
- template=template.replace('<script>@@orbit@@</script>','<script src="'+js+'"></script>').replace('id="geo"','id="geo" data-file="'+path+'"')
+ const parts=[],chunk=1024*1024
+ for(let i=0;i<model.length;i+=chunk){
+   parts.push(await resource('scene-'+parts.length+'.bin',model.subarray(i,i+chunk)))
+ }
+ template=template.replace('<script>@@orbit@@</script>','<script src="'+js+'"></script>')
+   .replace('id="geo"','id="geo" data-files="'+parts.join(' ')+'" data-size="'+model.length+'" data-chunk="'+chunk+'"')
 }
 const vals={marks,slides,thumb0,meta,geo:offline?model.toString('base64'):'',orbit:offline?bundle.outputFiles[0].text:'',app:await read('preview/app.js')}
 let html=template.replace(/@@(\w+)@@/g,(_,key)=>vals[key])

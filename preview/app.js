@@ -46,6 +46,40 @@ function select(n,announceChange=true){
   if(announceChange)announce()
 }
 function turn(d){const a=list();select(a[(a.indexOf(idx)+d+a.length)%a.length])}
+class SceneDownloadError extends Error {}
+async function loadScene(source){
+  if(!source.dataset.files)return source.textContent
+  const files=source.dataset.files.split(' '),chunk=Number(source.dataset.chunk)
+  const data=new Uint8Array(Number(source.dataset.size))
+  const controller=new AbortController()
+  let next=0,received=0
+  async function download(){
+    while(next<files.length){
+      const index=next++,offset=index*chunk
+      for(let attempt=0;attempt<2;attempt++){
+        try{
+          const res=await fetch(files[index],{signal:controller.signal})
+          if(!res.ok)throw Error('HTTP '+res.status)
+          const bytes=new Uint8Array(await res.arrayBuffer())
+          if(bytes.length!==Math.min(chunk,data.length-offset))throw Error('场景分片不完整')
+          data.set(bytes,offset)
+          received+=bytes.length
+          $('message').textContent='正在载入九门环殿 · '+Math.floor(100*received/data.length)+'%'
+          break
+        }catch(err){
+          if(attempt||controller.signal.aborted)throw err
+        }
+      }
+    }
+  }
+  try{
+    await Promise.all(Array.from({length:Math.min(5,files.length)},download))
+    return data
+  }catch(err){
+    controller.abort()
+    throw new SceneDownloadError('场景下载中断，请检查网络并重新选择视图。',{cause:err})
+  }
+}
 async function view(k){
   mode=k
   const webgl=k===1||k===3
@@ -66,20 +100,17 @@ async function view(k){
     loading=true
     try{
       await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))
-      const source=$('geo')
-      let data=source.textContent
-      if(source.dataset.file){
-        const res=await fetch(source.dataset.file)
-        if(!res.ok)throw Error('无法载入场景文件 '+res.status)
-        data=new Uint8Array(await res.arrayBuffer())
-      }
+      const data=await loadScene($('geo'))
       orbit=await Ocean.createOrbit(space,data,JSON.parse($('meta').textContent))
       orbit.active(mode===1||mode===3);orbit.walking(mode===3)
       $('message').hidden=true
       if(mode===1){orbit.preset(idx);refresh();$('tip').hidden=false}
     }catch(err){
       console.error(err)
-      if(mode===1||mode===3){$('message').hidden=false;$('message').textContent='实时浏览需要 WebGL 2，请开启浏览器硬件加速，或切换到场景视图。'}
+      if(mode===1||mode===3){
+        $('message').hidden=false
+        $('message').textContent=err instanceof SceneDownloadError?err.message:'实时浏览需要 WebGL 2，请开启浏览器硬件加速，或切换到场景视图。'
+      }
     }finally{loading=false}
   }
 }

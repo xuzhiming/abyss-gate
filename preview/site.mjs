@@ -9,7 +9,6 @@ const offline=process.argv.includes('--offline')
 const read=path=>readFile(path,'utf8')
 if(!offline)await mkdir('dist/static',{recursive:true})
 async function resource(name,bytes) {
-  if(bytes.length>25*1024*1024)throw Error(name+' is too large for Pages')
   const hash=createHash('sha256').update(bytes).digest('hex').slice(0,16)
   const path='static/'+hash+'-'+name
   await writeFile('dist/'+path,bytes)
@@ -53,9 +52,9 @@ let html=template.replace(/@@(\w+)@@/g,(_,key)=>vals[key])
 html=html.replace('<html lang="zh-CN">','<html lang="zh-CN">\n<!-- Three.js\n'+await read('preview/THREE-LICENSE.txt')+'\n-->')
 await writeFile(offline?'沉渊之眼.html':'dist/index.html',html)
 if(!offline){
- const revision=process.env.CF_PAGES_COMMIT_SHA||process.env.GITHUB_SHA||'local'
+ const revision=process.env.GITHUB_SHA||'local'
+ const home=process.env.GITHUB_REPOSITORY?'/'+encodeURIComponent(process.env.GITHUB_REPOSITORY.split('/')[1])+'/':'/'
  await writeFile('dist/version.txt',revision+'\n')
- await writeFile('dist/_headers','/static/*\n  Cache-Control: public, max-age=31536000, immutable\n/version.txt\n  Cache-Control: no-store\n/\n  Cache-Control: no-cache\n')
- await writeFile('dist/404.html','<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>未找到页面</title><a href="/">返回沉渊之眼</a></html>')
+ await writeFile('dist/404.html','<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>未找到页面</title><a href="'+home+'">返回沉渊之眼</a></html>')
  console.log('Built',revision,'HTML',Buffer.byteLength(html),'Model',model.length)
 }

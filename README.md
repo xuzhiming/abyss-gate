@@ -1,6 +1,8 @@
 # 沉渊之眼 · 九门环殿
 
-Blender 5.3 场景、四向视图与 Three.js 漫游。选择「第一人称」或打开 `/#walk`，使用 WASD 移动，点击画面锁定鼠标，Esc 释放，Shift 加速。数字键 1–9 定位到门前，R 复位。九扇门可从两侧靠近并通过，目前不切换到外部场景。
+[在线预览](https://xuzhiming.github.io/abyss-gate/) · [直接进入第一人称](https://xuzhiming.github.io/abyss-gate/#walk) · [部署记录](https://github.com/xuzhiming/abyss-gate/actions/workflows/pages.yml)
+
+Blender 5.3 场景、四向视图与 Three.js 漫游。选择「第一人称」，使用 WASD 移动，点击画面锁定鼠标，Esc 释放，Shift 加速。数字键 1–9 定位到门前，R 复位。九扇门可从两侧靠近并通过，目前不切换到外部场景。
 
 ## 网页
 
@@ -14,9 +16,9 @@ python3 -m http.server 8080 --bind 127.0.0.1 --directory dist
 
 打开 [本地网页](http://127.0.0.1:8080/) 或 [第一人称](http://127.0.0.1:8080/#walk)。运行 `npm run offline` 生成可单独复制的「沉渊之眼.html」。
 
-## 构建
+## GitHub Pages 自动部署
 
-`npm run build` 先运行双向通行、碰撞和停留测试，验证模型数据与索引匹配，再输出静态目录 `dist`。站点切换到环视或第一人称时才下载模型。发布仅使用 dist，其中的 version.txt 在 Cloudflare Pages 构建时记录来源提交。
+每次推送到 `main`，[发布工作流](.github/workflows/pages.yml) 都会执行 `npm ci` 和 `npm run build`。九扇门的双向通行、碰撞、停留测试和模型数据校验通过后，GitHub Pages 只发布 `dist` 目录。可在 [version.txt](https://xuzhiming.github.io/abyss-gate/version.txt) 核对线上提交。切换到环视或第一人称时才下载三维模型。
 
 ## 模型
 

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#041519">
+<title>沉渊之眼 · 九门环殿</title>
+<link rel="icon" href="data:,">
+<style>
+:root{color-scheme:dark;--gold:#f5d293;--paper:#f7ecd4;--dim:#a1b9b9;--line:#c7b37b42;--serif:'Songti SC','STSong','Noto Serif CJK SC',serif;--edge:clamp(22px,3.4vw,74px)}
+*{box-sizing:border-box}
+body{margin:0;color:var(--paper);background:#041317;font:14px/1.5 -apple-system,'PingFang SC','Microsoft Yahei',sans-serif;user-select:none}
+button{appearance:none;background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer;touch-action:manipulation}
+button:disabled{opacity:.36;cursor:default}
+button:enabled:hover,button[aria-pressed=true]{color:var(--gold)}
+button:focus-visible,:focus-visible{outline:2px solid #74e8df;outline-offset:3px}
+svg{flex:none;display:block;fill:none;stroke:currentColor;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round;width:21px;height:21px}
+[hidden]{display:none!important}
+#app{height:100vh;height:100dvh;display:grid;grid-template-rows:clamp(74px,9vh,100px) minmax(0,1fr) clamp(110px,13.7vh,152px)}
+header,footer{isolation:isolate;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 var(--edge);background:linear-gradient(106deg,#071c21,#051519 60%,#091d21)}
+header{border-bottom:1px solid var(--line)}
+.brand,.tools,.modes,.adjust,.counter,.strip,.mark{display:flex;align-items:center}
+.brand{gap:15px;color:var(--gold)}
+.brand svg{width:51px;height:51px;stroke-width:1.25}
+h1{font:600 25px/1.2 var(--serif);letter-spacing:.21em;margin:0;color:var(--paper)}
+.en{color:#ceaf7e;font:10px/1.4 Georgia,serif;letter-spacing:.25em;margin-top:5px}
+.modes{gap:clamp(22px,3.3vw,64px);height:100%}
+.modes button[aria-pressed=true]{color:var(--gold)}.modes button{color:var(--dim);display:flex;align-items:center;gap:10px;letter-spacing:.13em;position:relative;height:100%;font-size:15px}
+.modes button[aria-pressed=true]:before,.modes button[aria-pressed=true]:after{content:"";position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,#e2bd76 25%,#e2bd76 75%,transparent)}
+.modes button[aria-pressed=true]:after{width:8px;height:8px;background:var(--gold);transform:rotate(45deg);margin:auto;bottom:-3px;box-shadow:0 0 9px #fed89670}
+.modes button svg{width:19px}
+.tools,.adjust{justify-self:end;gap:8px}
+.tools button,.adjust button,.close{display:grid;place-items:center;width:42px;height:42px;color:#cbd9d5;border-radius:50%}
+.tools button:hover,.adjust button:enabled:hover,.close:hover{background:#ffe3aa10}
+.sep{margin:0 6px;width:1px;height:19px;background:var(--line)}
+main{position:relative;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at center,#0b464c,#031316 90%)}
+#mist{position:absolute;inset:-16%;width:132%;height:132%;object-fit:cover;opacity:.33;filter:blur(37px);pointer-events:none;z-index:-2}
+main:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#031418bf,transparent 25%,#02151922 70%,#05191dae),linear-gradient(90deg,#01141788,transparent 35%,transparent 65%,#01141788);pointer-events:none;z-index:-1}
+.engraving{z-index:-1;position:absolute;color:#ccbb8744;height:min(75vh,50vw);width:min(75vh,50vw);top:50%;left:0;transform:translate(-68%,-50%);stroke-width:.68;pointer-events:none}
+.east{left:auto;right:0;transform:translate(68%,-50%) scaleX(-1)}
+.layer,#stage,#space,#space canvas{position:absolute;width:100%;height:100%;inset:0}
+#stage{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;touch-action:manipulation}
+#stage::-webkit-scrollbar{display:none}
+#stage:focus-visible{outline-offset:-4px}
+.slide{flex:0 0 100%;height:100%;display:grid;place-items:center;scroll-snap-align:center;overflow:hidden;position:relative;cursor:zoom-in}
+.slide img{position:absolute;inset:0;height:100%;width:100%;object-fit:contain;display:block;pointer-events:none;transform:translate(var(--x,0px),var(--y,0px)) scale(var(--scale,1))}
+#stage.enlarged{overflow:hidden;touch-action:none}
+#stage.enlarged .slide,#space{cursor:grab}
+#space{touch-action:none}
+#stage.enlarged .slide:active,#space:active{cursor:grabbing}
+#frame{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);height:100%;pointer-events:none;box-shadow:0 0 80px #00181c66,inset 0 0 0 1px #e6d6a52b}
+#frame:before,#frame:after{content:"";position:absolute;inset:7px;background:linear-gradient(var(--gold),var(--gold)) left top/20px 1px,linear-gradient(var(--gold),var(--gold)) left top/1px 20px,linear-gradient(var(--gold),var(--gold)) right bottom/20px 1px,linear-gradient(var(--gold),var(--gold)) right bottom/1px 20px;background-repeat:no-repeat;opacity:.73}
+#frame:after{transform:scaleX(-1)}
+.step{position:absolute;z-index:2;left:var(--edge);top:50%;transform:translateY(-50%);width:54px;height:54px;border:1px solid #d9c7937a;border-radius:50%;color:var(--gold);background:#04171ec9;display:grid;place-items:center}
+.step:hover{background:#133537;border-color:var(--gold)}
+.step svg{width:24px;height:24px}
+#next{left:auto;right:var(--edge)}
+#next svg{transform:rotate(180deg)}
+#message,#tip{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);background:#001216d9;border:1px solid var(--line);color:#e4e8db;padding:8px 17px;border-radius:20px;text-align:center;pointer-events:none;letter-spacing:.05em;font-size:13px;max-width:90vw;width:max-content}
+#message{bottom:50%;transform:translate(-50%,50%)}
+footer{border-top:1px solid var(--line)}
+.counter{gap:20px}
+#digit{font:italic 45px/1 Georgia;color:var(--gold)}
+#caption{font:600 20px/1.3 var(--serif);letter-spacing:.15em}
+#sub{font:11px Georgia;letter-spacing:.18em;color:var(--dim);padding-top:5px}
+.strip{justify-content:center;gap:clamp(12px,1.65vw,28px)}
+.mark{flex-direction:column;gap:6px;font-size:13px;color:#aec3c1;letter-spacing:.12em}
+.mark img{width:clamp(84px,7.4vw,126px);height:clamp(48px,6.35vh,76px);object-fit:cover;opacity:.67;border-radius:2px;outline:1px solid #8db1b25c}
+.mark[aria-current=true]{color:var(--gold)}
+.mark[aria-current=true] img,.mark:hover img{opacity:1}
+.mark[aria-current=true] img{outline:1px solid var(--gold);outline-offset:3px;box-shadow:0 0 12px #f5d29325}
+.adjust{gap:0;color:#cfdddb}
+.adjust button{width:38px;height:38px}
+.adjust svg{width:19px}
+#percent{font:15px Georgia;min-width:54px;color:#e9dec4;font-variant-numeric:tabular-nums;text-align:center;letter-spacing:.03em}
+dialog{background:#082126;color:var(--paper);border:1px solid #ad9260;padding:32px 34px;max-width:min(446px,91vw);border-radius:4px;box-shadow:0 30px 80px #0008}
+dialog::backdrop{background:#000e12ba;backdrop-filter:blur(8px)}
+.close{position:absolute;top:15px;right:16px}
+h2{font:600 24px var(--serif);letter-spacing:.12em;color:var(--gold);margin:0 0 18px}
+dialog p{color:#c2d3d0;line-height:1.8;margin:10px 0}
+dl{border-top:1px solid var(--line);padding-top:16px;display:grid;grid-template-columns:auto 1fr;gap:12px 18px}
+dt{color:var(--gold)}
+dd{margin:0;color:#d4e5de}
+.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+@media(prefers-reduced-motion:no-preference){button,img{transition:opacity .2s,color .2s,background-color .2s}}
+@media(max-width:1030px){.counter{gap:10px}#digit{font-size:32px}#caption{font-size:16px}.mark img{width:70px}.strip{gap:14px}.adjust button{width:32px}.modes{gap:24px}.modes button{font-size:14px;gap:7px}}
+@media(max-width:830px) and (min-height:541px){
+ #app{grid-template-rows:117px minmax(0,1fr) 169px}
+ header{grid-template-columns:1fr auto;grid-template-rows:68px 49px}
+ .modes{grid-row:2;grid-column:1/-1;justify-content:space-around;gap:0}
+ .brand{gap:10px}.brand svg{width:40px}h1{font-size:21px}.en{font-size:9px}
+ footer{grid-template-columns:1fr auto;grid-template-rows:58px 98px;padding:0 4vw}
+ .strip{grid-row:2;grid-column:1/-1;gap:3vw}
+ .mark img{width:min(15.6vw,105px);height:min(11.8vw,63px)}
+ .mark{gap:10px;font-size:12px}.adjust button{width:34px}
+ #digit{font-size:27px}#caption{font-size:17px}#sub{display:none}
+ .step{width:38px;height:38px;left:12px;background:#021417aa}
+ #next{right:12px}.step svg{width:18px}.engraving{display:none}
+ #tip{font-size:12px}.modes button{font-size:13px}
+}
+@media(max-aspect-ratio:4/5) and (min-height:640px){
+.engraving{display:block;width:85vw;height:85vw;top:0;left:50%;transform:translate(-50%,-75%) rotate(90deg)}
+.east{top:auto;bottom:0;transform:translate(-50%,75%) rotate(-90deg)}
+.step{top:auto;bottom:7px;transform:none}#tip{bottom:8px;max-width:70%}}
+@media(max-height:540px){
+ #app{grid-template-rows:48px minmax(0,1fr) 58px}
+ .brand{gap:6px}.brand svg{width:31px;height:31px}h1{font-size:17px}.en,#sub,.modes svg,.mark img,.sep{display:none}
+ .modes button{font-size:12px}.modes{gap:17px}.tools{gap:2px}.tools button,.step{width:34px;height:34px}.tools svg{width:17px}
+ .strip{gap:12px}.mark{padding:5px 2px;letter-spacing:.03em}.mark[aria-current=true]{box-shadow:inset 0 -1px var(--gold)}
+ #digit{font-size:22px}#caption{font-size:13px}.adjust button{width:29px}#percent{font-size:13px;min-width:42px}
+ #tip{display:none}
+}
+@media(max-width:650px) and (max-height:540px){header,footer{display:flex;justify-content:space-between;gap:6px;padding-inline:9px}.brand h1,.counter,.tools #help{display:none}.strip{gap:6px}.mark{font-size:12px}.adjust button{width:26px}#percent{display:none}}
+
+#hud,#walkbar,.roam footer,.roam .step,.roam #tip,.roam #frame,.touch-note,#joystick{display:none}
+#app.roam{grid-template-rows:clamp(66px,8.5vh,90px) minmax(0,1fr) 70px}
+.roam #hud,.roam #walkbar{display:flex}
+.roam #space{cursor:crosshair}
+#hud{position:absolute;inset:0;pointer-events:none}
+#gate-map{position:absolute;right:var(--edge);top:24px;width:clamp(125px,12vw,172px);height:auto;border-radius:50%;background:radial-gradient(#071b20b8,#041316dc);box-shadow:inset 0 0 0 1px #d8bd8055,0 3px 20px #00141566}
+#aim{position:absolute;top:50%;left:50%;width:6px;height:6px;border:1px solid #fff4c7;background:#100c0655;box-shadow:0 1px 4px #0008;border-radius:50%;transform:translate(-50%,-50%)}
+#walkbar{padding:0 var(--edge);justify-content:space-between;align-items:center;background:linear-gradient(110deg,#071c21,#051519,#091d21);border-top:1px solid var(--line)}
+.place{display:grid;gap:3px;min-width:116px}
+.place b{font:600 17px var(--serif);letter-spacing:.12em;color:var(--gold)}
+#distance{white-space:pre;font-size:12px;color:var(--dim);font-variant-numeric:tabular-nums}
+.bindings,#home{display:flex;align-items:center;color:#bdd1ce;font-size:13px;gap:5px;letter-spacing:.04em}
+.bindings i{height:13px;width:1px;margin:0 17px;background:var(--line)}
+kbd{font:13px Georgia;color:#f6e0ac;width:24px;height:24px;display:grid;place-items:center;border:1px solid #e6c37866;border-radius:4px}
+kbd:last-of-type{margin-right:6px}
+#home{height:40px;gap:9px;color:var(--gold)}
+#home svg{width:18px}
+#home:hover{text-decoration:underline;text-underline-offset:5px}
+@media(pointer:coarse){
+ #joystick{display:grid;place-items:center;pointer-events:auto;touch-action:none;width:110px;height:110px;border:1px solid #e3c593ab;background:#00121a78;position:absolute;left:28px;bottom:24px;border-radius:50%}
+ #knob{width:43px;height:43px;background:#f0cd88aa;border:1px solid #f9deaa;border-radius:50%}
+ .bindings{display:none}.touch-note{display:block;color:var(--dim);font-size:12px}
+}
+@media(max-width:1040px){.modes{gap:18px}.modes button{gap:5px;font-size:13px}}
+@media(max-width:830px) and (min-height:541px){
+ #app.roam{grid-template-rows:117px minmax(0,1fr) 63px}
+ .modes{gap:4px}.modes button{letter-spacing:.03em;font-size:13px}
+ #gate-map{width:105px;top:14px}
+ .bindings kbd,.bindings i,.bindings span:last-child{display:none}.bindings{font-size:0}.bindings span{font-size:12px}
+}
+@media(max-width:540px){.modes svg,.touch-note,.bindings{display:none}.place b{font-size:15px}}
+@media(max-height:540px){
+ #app.roam{grid-template-rows:48px minmax(0,1fr) 45px}
+ #gate-map{width:84px;top:12px}.place{display:flex;gap:10px;align-items:center}
+ .place b{font-size:14px}.bindings,.touch-note{display:none}.modes{gap:10px}
+}
+</style>
+<body>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0"><defs>
+<g id="rose"><circle r="247"/><circle r="232"/><circle r="194"/><circle r="229" stroke-linecap="butt" stroke-dasharray=".65 5.598" stroke-width="9"/><circle r="223" stroke-linecap="butt" stroke-dasharray="1.25 28.29" stroke-width="19"/><path d="M0-247 194 0 0 247-194 0Z M0-194 232 0 0 194-232 0Z"/><path d="M0-247 0 247M-247 0H247"/><path d="M245 0 254-5 263 0 254 5Z" fill="currentColor"/></g>
+<path id="arrow" d="m15 4-8 8 8 8"/>
+</defs></svg>
+<div id="app">
+<header>
+ <div class="brand"><svg aria-hidden="true" viewBox="0 0 56 56"><path d="M28 4 54 48H2Z M28 13 46 44H10Z M10 41Q28 18 46 41Q28 48 10 41Z"/><circle cx="28" cy="36.5" r="6.5"/><circle cx="28" cy="36.5" r="2" fill="currentColor"/><path d="M28 18v7m-3-4h6M4 25l8 4m40-4-8 4M13 14l5 7m25-7-5 7"/></svg><div><h1>沉渊之眼</h1><div class="en" lang="en">ABYSSAL OCULUS</div></div></div>
+ <nav aria-label="预览模式" class="modes">
+  <button aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><circle cx="8" cy="9" r="2"/><path d="m3 18 6-5 4 3 4-5 5 6"/></svg>场景视图</button>
+  <button aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 22 7.5V17L12 22 2 17V7.5Z M2 7.5 12 13 22 7.5M12 13v9"/></svg>3D 环视</button>
+  <button aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h18v18H3ZM3 10h18M10 3v18M16 14v4m-2-2h4"/></svg>设计图纸</button>
+  <button id="walk" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="14" cy="4" r="2"/><path d="m6 13 2-4 5-2 3 5 4 1M13 8l-2 6 4 3 1 5m-5-8-2 5-4 3"/></svg>第一人称</button>
+ </nav>
+ <div class="tools">
+  <button id="help" aria-label="操作说明"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9.2 9a2.9 2.9 0 1 1 4.1 2.7q-1.3.65-1.3 2M12 17h.01"/></svg></button>
+  <i class="sep"></i><button id="full" aria-label="全屏"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg></button>
+ </div>
+</header>
+<main aria-label="九门环殿">
+ <img id="mist" alt="" width="240" height="180" src="@@thumb0@@">
+ <svg aria-hidden="true" class="engraving" viewBox="-270 -270 540 540"><use href="#rose"/></svg>
+ <svg aria-hidden="true" class="engraving east" viewBox="-270 -270 540 540"><use href="#rose"/></svg>
+ <section class="layer" aria-roledescription="轮播图" aria-label="场景机位及设计图">
+  <button class="step" id="prev" aria-label="上一视角"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#arrow"/></svg></button>
+  <button class="step" id="next" aria-label="下一视角"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#arrow"/></svg></button>
+  <div id="stage" tabindex="0" role="group" aria-label="预览图">@@slides@@</div>
+  <div id="space" tabindex="0" role="group" aria-label="拖动旋转模型，用方向键调整角度" hidden></div>
+  <aside id="hud" aria-label="漫游方位">
+    <canvas id="gate-map" width="320" height="320" aria-label="九门平面图，箭头表示位置和朝向"></canvas>
+    <div id="joystick"><i id="knob"></i></div>
+    <span id="aim" aria-hidden="true"></span>
+  </aside>
+  <div id="frame"></div>
+  <div id="message" role="status" hidden></div>
+  <div id="tip" hidden>拖动旋转 · 滚轮缩放</div>
+  <p class="sr" id="status" role="status"></p>
+ </section>
+</main>
+<div id="walkbar">
+  <div class="place"><b id="where">潮生门 · 02</b><span id="distance"></span></div>
+  <div class="bindings"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 移动 <i></i> <span id="pointer-note">点击画面锁定鼠标</span> <i></i> <span>靠近开门</span></div>
+  <div class="touch-note">左侧移动 · 右侧转向</div>
+  <button id="home" aria-label="回到起点"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6"/></svg>回到起点</button>
+</div>
+<footer>
+ <div class="counter"><span id="digit">01</span><div><div id="caption">正面</div><div id="sub" lang="en">SOUTH</div></div></div>
+ <nav class="strip" aria-label="选择视图">@@marks@@</nav>
+ <div class="adjust">
+  <button id="minus" aria-label="缩小"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16"/></svg></button>
+  <output id="percent" aria-label="缩放比例">100%</output>
+  <button id="plus" aria-label="放大"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></button>
+  <i class="sep"></i>
+  <button id="reset" aria-label="复位视角"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11a8.5 8.5 0 1 1 2 7M3.5 5v6h6"/></svg></button>
+ </div>
+</footer>
+</div>
+<dialog id="info" aria-labelledby="about" closedby="any">
+ <form method="dialog"><button class="close" aria-label="关闭"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></form>
+ <h2 id="about">沉渊之眼 · 九门环殿</h2>
+ <p>三座翡翠章鱼门、三座绯红提灯门与三座紫晶日轮门围绕中央的神谕之眼。漫游时九扇门都能双向通过。</p>
+ <dl><dt>场景视图</dt><dd>左右切换五张 Blender 渲染图。点按放大，拖动查看细节。</dd>
+ <dt>3D 环视</dt><dd>拖动或用方向键旋转。滚轮、双指或加减键缩放。近处柱廊会自动避让，实时材质和光照已简化。</dd>
+ <dt>第一人称</dt><dd>WASD 移动，Shift 加速。点击画面后移动鼠标转向，Esc 释放。按 1–9 到对应门前，R 返回起点。靠近自动开门，走远关门，穿过后仍在环殿内。</dd>
+ <dt>设计图纸</dt><dd>切换四视图和等比例立面图。</dd>
+ <dt>快捷键</dt><dd>数字键选择机位，0 复位，F 全屏。</dd></dl>
+</dialog>
+<script>@@orbit@@</script>
+<script id="geo" type="application/octet-stream">@@geo@@</script>
+<script id="meta" type="application/json">@@meta@@</script>
+<script>@@app@@</script>
+</body></html>

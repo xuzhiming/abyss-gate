@@ -1,0 +1,13 @@
+/dist/
+/node_modules/
+/build/
+/views/
+/*.zip
+/*.html
+/*.jpg
+*.blend[0-9]*
+.DS_Store
+.env*
+.dev.vars*
+.wrangler/
+__pycache__/

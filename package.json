@@ -1,0 +1,16 @@
+{
+  "name": "abyss-gate",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node preview/check-motion.mjs",
+    "build": "npm test && node preview/site.mjs",
+    "offline": "node preview/site.mjs --offline"
+  },
+  "dependencies": {
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.1"
+  }
+}
